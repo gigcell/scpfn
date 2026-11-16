@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+# large local files: weights, downloaded datasets, run outputs (only at the repository root)
+/weights/
+/data/
+/runs/
+*.ckpt
+*.pt
+*.safetensors
+*.h5ad
