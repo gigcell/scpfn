@@ -16,7 +16,7 @@ The repository holds two Python packages:
 
 | Package | In the paper | Content |
 |---|---|---|
-| [`pyscprior`](pyscprior) | CellPrior and the prior | simulator; simulated datasets and few-shot training tasks; prior configurations |
+| [`pyscprior`](pyscprior) (PyScPrior) | CellPrior and the prior | simulator; simulated datasets and few-shot training tasks; prior configurations |
 | [`scpfn`](scpfn) | CellPFN | network, training (also continued training of TabICLv2 and Kumo), inference, evaluation |
 
 ## Results
@@ -68,12 +68,16 @@ pretraining exposure. – not applicable or not run. † non-commercial licence.
 
 ## System requirements
 
-- Linux. Tested on Ubuntu 24.04 (x86-64, NVIDIA H100 80 GB, CUDA 13.0) and Ubuntu 24.04 (aarch64, NVIDIA GB10).
-  Inference also runs on CPU.
-- Python 3.11 with the versions in [`environment.yml`](environment.yml) (tested: PyTorch 2.11.0, NumPy 2.4.4,
-  pyvinecopulib 0.7.5, pandas 2.3.3, SciPy 1.17.1, OmegaConf 2.3.0, anndata 0.12.10).
-- Inference: any CPU or one GPU. Training: one GPU with at least 40 GB memory and 8 CPU cores with about 120 GB RAM
-  for the simulator workers.
+- Linux. This release was tested on Ubuntu 24.04 (aarch64, NVIDIA GB10, CUDA 13.0); the paper's models were trained
+  with the same code and package versions on Ubuntu 24.04 (x86-64, NVIDIA H100 80 GB, CUDA 13.0). Inference also runs
+  on CPU; any operating system with PyTorch should work for inference but is untested.
+- Python 3.11 with the versions in [`environment.yml`](environment.yml): PyTorch 2.11.0, NumPy 2.4.4, SciPy 1.17.1,
+  pyvinecopulib 0.7.5, PyYAML 6.0.3, safetensors and, for AnnData input, anndata 0.12.10 and pandas 2.3.3. The
+  continued training and evaluation of TabICLv2 and Kumo use their own environments (`environment-tabicl.yml` with
+  tabicl 2.2.0; `environment-kumo.yml` with PyTorch 2.14 and structured-data-models), as in the paper.
+- Inference: any CPU or one GPU. Training: one GPU (the paper's CellPFN runs used up to 13 GB of GPU memory) and
+  4–8 CPU cores with 32 GB RAM for the simulator workers; the large-study and combined ablations hold datasets of up to
+  3 GB each and need more (up to about 120 GB with eight workers).
 
 ## Installation
 
@@ -83,8 +87,8 @@ conda activate scpfn
 pip install -e pyscprior -e "scpfn[anndata,train]"
 ```
 
-Typical install time: about 5 minutes. pyvinecopulib has no wheel for Linux aarch64; there it is built from source
-(needs Eigen 3.4 and Boost headers from conda-forge, see `environment.yml`).
+Typical install time: 5–10 minutes, mostly downloading PyTorch. pyvinecopulib has no wheel for Linux aarch64; there it
+is compiled during the install (Eigen 3.4, Boost headers and the compilers come from conda-forge via `environment.yml`).
 
 ## Demo
 
@@ -147,9 +151,10 @@ Each prior is one flat, commented YAML file in [`configs/prior/`](configs/prior)
 |---|---|
 | `baseline.yaml` | the baseline prior (training to 80k updates; the C0 control) |
 | `cellular.yaml` | the cellular prior (every model from 80k updates on; continued training of TabICLv2 and Kumo) |
-| `technical_stack.yaml` | the cellular prior with the calibrated technical-noise stack (ambient RNA, doublets, dropout, 5′ bias, FFPE decay, batch and plate effects, panel masks; parameters fitted on ten atlases) |
+| `technical_stack.yaml` | the cellular prior with the calibrated technical-noise stack: ambient RNA, 5′ bias, batch gene scale and dropout fitted on ten real atlases; doublets, FFPE decay, plate scale, expression jitter and panel masks at mild values |
 | `ablation_study_observation.yaml`, `ablation_large_studies.yaml`, `ablation_wide_panels.yaml`, `ablation_combined.yaml` | the four prior ablations |
 | `ambient_rna.yaml`, `doublets.yaml`, `five_prime_ffpe.yaml` | noise added to the prior in the Kumo-S experiments |
+| `difficulty_markermix.yaml` | weaker cell-type markers in part of the datasets (Kumo-S arm D) |
 
 Simulate datasets as AnnData (16,384 cells × 8,192 genes each, about 30 s per dataset on one core):
 
@@ -180,7 +185,7 @@ states; resume an interrupted run with `--resume runs/cellpfn/<config>/states/la
 
 **CellPFN** ([`configs/train/cellpfn/`](configs/train/cellpfn)): updates of four tasks on one GPU. Each stage starts
 from the final state of the stage it names; the released parent states let you rerun one stage without the stages
-before it. Times on one NVIDIA H100 with eight simulator workers:
+before it. Times of the paper's runs (one NVIDIA H100, eight simulator workers):
 
 | Config | Prior | Updates | Starts from | Model | Time |
 |---|---|---|---|---|---|
