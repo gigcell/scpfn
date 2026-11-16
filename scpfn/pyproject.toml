@@ -19,7 +19,8 @@ dependencies = [
 anndata = ["anndata>=0.10", "pandas>=2", "scipy>=1.11"]
 train = ["pyscprior"]
 tabicl = ["tabicl[pretrain]==2.2.0"]
-kumo = ["structured-data-models @ git+https://github.com/NVIDIA/structured-data-models.git@e22aecb0d902c380f758de2771e3a66d41cd5022"]
+kumo = ["structured-data-models @ git+https://github.com/NVIDIA/structured-data-models.git@e22aecb0d902c380f758de2771e3a66d41cd5022",
+        "tabicl[pretrain]==2.2.0"]  # TabICL prior tables are the replay tasks of the Kumo runs
 test = ["pytest>=8"]
 
 [project.scripts]
