@@ -116,9 +116,9 @@ class TaskSchedule:
 
     Options of the continued-training streams (the defaults keep every other stream bit for bit): curriculum_offset
     is added to the dataset index wherever the curriculum reads it (early flag, family law, age start, panel width,
-    signal check; seeds keep the dataset index), e.g. 10,000 for the TabICLv2 run and the Kumo-S arms; family_probabilities replaces the curriculum family law in the same draw (four values in FAMILIES
-    order); allowed_lanes skips the roots of other lanes (dataset d gets the d-th allowed root).
-    """
+    signal check; seeds keep the dataset index), e.g. 10,000 for the TabICLv2 run and the Kumo-S arms;
+    family_probabilities replaces the curriculum family law in the same draw (four values in FAMILIES order);
+    allowed_lanes skips the roots of other lanes (dataset d gets the d-th allowed root)."""
     seed: int = 15113
     root_start: int = 31010000
     age_start_dataset: int = 10000
