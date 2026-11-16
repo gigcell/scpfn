@@ -42,9 +42,15 @@ def _evaluate(args):
 
 
 def _train(args):
-    from scpfn.train import train
+    config = {**_load_yaml(args.config), "config_path": args.config}  # relative paths resolve against the config file
+    if config.get("kind") in ("tabicl", "kumo"):
+        from scpfn.adapt import train_tabular
 
-    train(_load_yaml(args.config), resume=args.resume, max_updates=args.max_updates)
+        train_tabular(config, resume=args.resume, max_updates=args.max_updates)
+    else:
+        from scpfn.train import train
+
+        train(config, resume=args.resume, max_updates=args.max_updates)
 
 
 def main(argv=None):

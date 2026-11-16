@@ -174,7 +174,49 @@ of every CellPFN run.
 
 ## Training
 
-<!-- TODO: stage table and commands -->
+Every model of the paper has one config: the prior, the task stream, the model, the optimizer and where training
+starts. Train with `scpfn train --config <config>`; outputs go to `runs/` (a training log, checkpoints and resumable
+states; resume an interrupted run with `--resume runs/cellpfn/<config>/states/latest.pt`).
+
+**CellPFN** ([`configs/train/cellpfn/`](configs/train/cellpfn)): updates of four tasks on one GPU. Each stage starts
+from the final state of the stage it names; the released parent states let you rerun one stage without the stages
+before it. Times on one NVIDIA H100 with eight simulator workers:
+
+| Config | Prior | Updates | Starts from | Model | Time |
+|---|---|---|---|---|---|
+| `01_baseline_0-40k` | baseline | 0–40,000 | random initialization | | 13 h |
+| `02_baseline_40k-64k` | baseline | 40,000–64,000 | stage 01 | | 24 h |
+| `03_baseline_64k-80k_R10K` | baseline | 64,000–80,000 | stage 02 | R10K | 27 h |
+| `04_G1v2p` | cellular | 80,000–96,000 | R10K, with the gene–gene operator added (zero-initialized) | **CellPFN** (G1v2p; also 88k, 80k) | 37 h |
+| `04_C1v2p`, `04_D1v2p` | cellular | 80,000–96,000 | R10K (no operator; diagonal operator) | C1v2p, D1v2p | 34 h, 37 h |
+| `04_C0` | baseline | 80,000–96,000 | R10K | C0 | 34 h |
+| `05_GS1`, `05_GL1` | cellular | 96,000–100,000 | G1v2p | GS1, GL1 | 11 h, 23 h |
+| `05_ablation_*` (four) | the ablation priors | 96,000–100,000 | G1v2p | the prior ablations | 10–18 h |
+| `05_C1v2pT`, `05_C1v2pS` | technical stack; cellular | 96,000–100,000 | C1v2p | C1v2pT, C1v2pS | 8 h |
+
+```bash
+bash scripts/reproduce_cellpfn.sh          # the whole chain, in order
+scpfn train --config configs/train/cellpfn/05_GS1.yaml   # one stage (its start state must exist)
+```
+
+**Continued training of TabICLv2 and Kumo** ([`configs/train/tabular/`](configs/train/tabular)): 2,500 updates of 16
+cellular tasks and four tasks from TabICL's own prior, from the released weights. TabICLv2 runs need
+`environment-tabicl.yml`, Kumo runs `environment-kumo.yml` (the two use different PyTorch versions). On one H100:
+TabICLv2 5.4 h, Kumo-L about 5 h, Kumo-S 2.9 h.
+
+```bash
+bash scripts/reproduce_tabular.sh tabiclv2_c2b kumo_large_k2b    # or no argument for all 14 runs
+```
+
+**Reproducibility.** The simulated datasets and tasks are a pure function of the configs. We verified the released
+code against the hashes of the datasets and tasks recorded during the paper's training runs, for every CellPFN run,
+on two architectures (x86-64 with an H100, aarch64 with a GB10): they are identical. Two limits apply. In the first
+10,000 datasets, a small analytic check decides whether a task enters the loss; for about 0.5% of those early tasks
+the check lies exactly at its threshold, and last-bit differences of the linear algebra library can flip the decision
+between machines. The tables of the TabICLv2 and Kumo runs involve an SVD and TabICL's own prior, whose floating-point
+results differ slightly between CPU architectures. GPU training itself is not bitwise deterministic unless you set
+`deterministic: true` in a config (slower). The trained weights of the paper are released (below), so none of this
+affects the evaluated models.
 
 ## Evaluation
 
@@ -247,7 +289,16 @@ RNA in the prior); `db43`, `db44` (doublets); `nl43`, `nl44` (5′ bias and FFPE
 
 ## Citation
 
-<!-- TODO: paper reference -->
+Philipp Flotho, Matthias Flotho, Pirya Rani, Andreas Keller. CellPrior teaches few-shot single-cell inference from
+simulated experiments alone (2026).
+
+```bibtex
+@article{flotho2026cellprior,
+  title  = {CellPrior teaches few-shot single-cell inference from simulated experiments alone},
+  author = {Flotho, Philipp and Flotho, Matthias and Rani, Pirya and Keller, Andreas},
+  year   = {2026}
+}
+```
 
 ## Licence
 
