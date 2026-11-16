@@ -1,7 +1,7 @@
-"""Task stream of the continued training: the paper's C2b stream and its Kumo-S variants.
+"""Task stream of the continued training: the stream of the paper's TabICLv2 run (c2b40k) and its Kumo-S variants.
 
-Cellular tasks come from the CellPrior task law (``pyscprior.TaskSchedule``), cut as in the paper's C2b run
-(``hashprompt.tabicl_cpt`` @ 7d45d41): support budgets 1/10/100 in exact thirds of every consecutive triple of tasks,
+Cellular tasks come from the CellPrior task law (``pyscprior.TaskSchedule``), cut as in the paper's TabICLv2 run:
+support budgets 1/10/100 in exact thirds of every consecutive triple of tasks,
 32 query cells per class, the widest gene panel (2,048 / 4,096 / 8,192 genes, at most the requested width) with
 classes x (support + query) x genes <= 12.5M, and per task a view (HVG-2000 or PCA <= 100 of log1p-CP10k, fitted on
 the support cells only), a normalisation (none / power), 1 or 2 ensemble members and an ensemble seed, each a hash of
@@ -39,7 +39,7 @@ def seed_from(*values: int) -> int:
 
 @dataclass(frozen=True)
 class Plan:
-    """One cellular task: its pyscprior spec (C2b's support budget and gene width) and C2b's table law."""
+    """One cellular task: its pyscprior spec (the run's support budget and gene width) and its table law."""
     spec: object
     view: str
     norm: str
@@ -174,7 +174,7 @@ def dataset_tables(prior: dict, plans: list[Plan], age_start: int, tabicl: bool)
 def prior_chunk(chunk: int, seed: int, generic: bool = False) -> list[Table]:
     """Chunk ``chunk`` (tasks 16 chunk ... 16 chunk + 15) of TabICL-prior tables, support = the first train_size rows.
 
-    ``generic`` (stream tasks of arm G): members and ensemble seed by C2b's plan law with this seed."""
+    ``generic`` (stream tasks of arm G): members and ensemble seed by the TabICLv2 run's plan law with this seed."""
     import torch
     from tabicl.prior import PriorDataset
 

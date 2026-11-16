@@ -1,10 +1,10 @@
-"""Continued training of TabICLv2 and Kumo-Tabular on the cellular prior (the paper's C2b, K2b and Kumo-S arms).
+"""Continued training of TabICLv2 and Kumo-Tabular on the cellular prior (the paper's c2b40k, k2b_l40k and Kumo-S runs).
 
     import yaml
     from scpfn.adapt import train_tabular
-    train_tabular(yaml.safe_load(open("configs/train/tabular/c2b_tabiclv2.yaml")))
+    train_tabular(yaml.safe_load(open("configs/train/tabular/tabiclv2_c2b.yaml")))
 
-Optimisation as in the paper (``run_tabicl_cpt.py`` @ 7d45d41, ``run_kumo_cpt.py`` @ edbab60): every update accumulates
+Optimisation as in the paper: every update accumulates
 the gradients of 16 stream tasks and then 4 replay tasks (each valid task's loss / the number of valid tasks), clips
 the global norm to 1.0 and takes one AdamW step (weight decay 0, betas 0.9 / 0.999) at the peak learning rate times
 a linear warm-up over the first 5% of updates and a cosine to 0. fp32 with TF32 matmuls; attention runs on the flash /
@@ -314,7 +314,7 @@ def _train(config, kind, out, opt, stream, replay, resume, max_updates) -> Path:
             for table in valid:
                 try:
                     losses[table.kind].append(learner.backward(table, len(valid)))
-                except torch.OutOfMemoryError:  # TabICL (C2b): skip the micro-batch; Kumo stops
+                except torch.OutOfMemoryError:  # TabICL: skip the micro-batch; Kumo stops
                     if kind != "tabicl":
                         raise
                     skipped += 1

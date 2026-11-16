@@ -114,10 +114,9 @@ class TaskSchedule:
     the baseline prior's early biology); spec_family / family_window: the declared family of the ablation and
     curriculum runs on the task window [start, stop); everything outside the window is the parent policy.
 
-    Options of the continued-training streams (build_reuse_schedule of the original; the defaults keep every other
-    stream bit for bit): curriculum_offset is added to the dataset index wherever the curriculum reads it (early flag,
-    family law, age start, panel width, signal check; seeds keep the dataset index), e.g. 10,000 for TabICLv2 C2b and
-    the Kumo-S arms; family_probabilities replaces the curriculum family law in the same draw (four values in FAMILIES
+    Options of the continued-training streams (the defaults keep every other stream bit for bit): curriculum_offset
+    is added to the dataset index wherever the curriculum reads it (early flag, family law, age start, panel width,
+    signal check; seeds keep the dataset index), e.g. 10,000 for the TabICLv2 run and the Kumo-S arms; family_probabilities replaces the curriculum family law in the same draw (four values in FAMILIES
     order); allowed_lanes skips the roots of other lanes (dataset d gets the d-th allowed root).
     """
     seed: int = 15113
@@ -450,10 +449,10 @@ def sample_task(bank: Bank, spec: TaskSpec, observation_mode: str = "count", *, 
     """Cut one task from its dataset's bank.
 
     ``query_per_class``: None for the parent law (100 query cells per class, split by natural frequency on priors
-    with a composition block); a number fixes the query cells per class, as the TabICLv2 C2b stream did with 32
+    with a composition block); a number fixes the query cells per class, as the TabICLv2 run did with 32
     (support budget and panel width come from the spec: pass ``dataclasses.replace(spec, support_budget=...,
     target_num_genes=delivered_width(...))``). A ValueError other than NoAdmissibleTarget means the bank cannot
-    hold the requested cells (the C2b producer receipted such tasks as invalid)."""
+    hold the requested cells (the TabICLv2 run counted such tasks as invalid)."""
     if spec.study_law is not None and spec.target_family != "donor_identity":
         if query_per_class is not None:
             raise ValueError("study-scale tasks keep the parent query law")
