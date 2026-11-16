@@ -1,0 +1,58 @@
+[
+ {
+  "prior": "baseline",
+  "root": 31010000,
+  "dominant_metadata_index": 13,
+  "metadata_effect_energy": 0.08,
+  "early_prior": true,
+  "genes": 512,
+  "cells": "donors 0-7 x types 0-7 x rows (0, 37)",
+  "lane": "mean_program",
+  "counts_sha256": "1138e70eb189f4379b460d088258fb8aa6eef3bc75307436e2fc4dd35d59e148",
+  "redraw3_first4_sha256": "226de7f921b8c3d846cd9963e894c7468140803674beb410ebb4600494d20a2f",
+  "total_counts": 247039,
+  "source": "original simulator pyScIntelligentDesign @ e688d0e (MixedProgramTaskDistribution.observe_many)"
+ },
+ {
+  "prior": "cellular",
+  "root": 31022002,
+  "dominant_metadata_index": 5,
+  "metadata_effect_energy": 0.12,
+  "early_prior": false,
+  "genes": 512,
+  "cells": "donors 0-7 x types 0-7 x rows (0, 37)",
+  "lane": "rare_marker_multimodal",
+  "counts_sha256": "c73f8ac820b76219f60400a24cace6a3fedc06a192345b9581a63335f22069eb",
+  "redraw3_first4_sha256": "73f4957511f6ab205d77464400fcc23a24af521c78d00be16f9684383e757f92",
+  "total_counts": 223044,
+  "source": "original simulator pyScIntelligentDesign @ e688d0e (MixedProgramTaskDistribution.observe_many)"
+ },
+ {
+  "prior": "technical_stack",
+  "root": 31022003,
+  "dominant_metadata_index": 9,
+  "metadata_effect_energy": 0.2,
+  "early_prior": false,
+  "genes": 512,
+  "cells": "donors 0-7 x types 0-7 x rows (0, 37)",
+  "lane": "signed_covariance",
+  "counts_sha256": "1d54f4d2cddc99f437f57a44b7a822c0253ce0ce0c2a43b7b46faf7c7e04a20e",
+  "redraw3_first4_sha256": "b0f6fd7e74a0d80a2ff9bd08d01ef2c09579404febb82f640bc0c4054716b146",
+  "total_counts": 325571,
+  "source": "original simulator pyScIntelligentDesign @ e688d0e (MixedProgramTaskDistribution.observe_many)"
+ },
+ {
+  "prior": "ablation_study_observation",
+  "root": 31022001,
+  "dominant_metadata_index": 2,
+  "metadata_effect_energy": 0.04,
+  "early_prior": false,
+  "genes": 512,
+  "cells": "donors 0-7 x types 0-7 x rows (0, 37)",
+  "lane": "mean_program",
+  "counts_sha256": "fd8b51ca2faf7835570477ba43ce82b49c5b6827f9dc2c877c392c475bddb0cb",
+  "redraw3_first4_sha256": "49846e3163fcb449c830b38a85918181da96c6ced4ed163eb62b0d6f32b835e7",
+  "total_counts": 114308,
+  "source": "original simulator pyScIntelligentDesign @ e688d0e (MixedProgramTaskDistribution.observe_many)"
+ }
+]

@@ -1,0 +1,971 @@
+{
+ "source": "training logs (training_steps.jsonl) of the runs; one row per task",
+ "rows": [
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 0,
+   "dataset_index": 0,
+   "episode_index": 0,
+   "root": 31010000,
+   "lane": "mean_program",
+   "early_prior": true,
+   "dominant_metadata_index": 13,
+   "metadata_effect_energy": 0.08,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 13,
+   "target_num_classes": 2,
+   "support_budget": 8,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 1675615851,
+   "query_seed": 1837007983,
+   "class_selection_seed": 1744359084,
+   "cell_type_index": 4
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 1,
+   "dataset_index": 1,
+   "episode_index": 0,
+   "root": 31010001,
+   "lane": "mean_program",
+   "early_prior": true,
+   "dominant_metadata_index": 1,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 10,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 1773257297,
+   "query_seed": 953255537,
+   "class_selection_seed": 17364872,
+   "cell_type_index": 5
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 2,
+   "dataset_index": 2,
+   "episode_index": 0,
+   "root": 31010002,
+   "lane": "rare_marker_multimodal",
+   "early_prior": true,
+   "dominant_metadata_index": 1,
+   "metadata_effect_energy": 0.2,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 16,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 892763737,
+   "query_seed": 664822270,
+   "class_selection_seed": 74687561,
+   "cell_type_index": 6
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 3,
+   "dataset_index": 3,
+   "episode_index": 0,
+   "root": 31010003,
+   "lane": "signed_covariance",
+   "early_prior": true,
+   "dominant_metadata_index": 9,
+   "metadata_effect_energy": 0.04,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 9,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 431451546,
+   "query_seed": 264014589,
+   "class_selection_seed": 886691840,
+   "cell_type_index": 1
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 5,
+   "dataset_index": 1,
+   "episode_index": 1,
+   "root": 31010001,
+   "lane": "mean_program",
+   "early_prior": true,
+   "dominant_metadata_index": 1,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 14,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 509390982,
+   "query_seed": 1355747957,
+   "class_selection_seed": 12912185,
+   "cell_type_index": 4
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 31,
+   "dataset_index": 3,
+   "episode_index": 7,
+   "root": 31010003,
+   "lane": "signed_covariance",
+   "early_prior": true,
+   "dominant_metadata_index": 9,
+   "metadata_effect_energy": 0.04,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 9,
+   "target_num_classes": 2,
+   "support_budget": 16,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 1745299498,
+   "query_seed": 134923143,
+   "class_selection_seed": 384108790,
+   "cell_type_index": 5
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 4097,
+   "dataset_index": 129,
+   "episode_index": 0,
+   "root": 31010129,
+   "lane": "mean_program",
+   "early_prior": true,
+   "dominant_metadata_index": 13,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 13,
+   "target_num_classes": 2,
+   "support_budget": 1,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 1529740981,
+   "query_seed": 63166625,
+   "class_selection_seed": 846154009,
+   "cell_type_index": 4
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 50001,
+   "dataset_index": 1561,
+   "episode_index": 20,
+   "root": 31011561,
+   "lane": "mean_program",
+   "early_prior": true,
+   "dominant_metadata_index": 1,
+   "metadata_effect_energy": 0.08,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 9,
+   "target_num_classes": 2,
+   "support_budget": 100,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 1179650227,
+   "query_seed": 269154998,
+   "class_selection_seed": 2043960890,
+   "cell_type_index": 1
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 128072,
+   "dataset_index": 4000,
+   "episode_index": 18,
+   "root": 31014000,
+   "lane": "mean_program",
+   "early_prior": true,
+   "dominant_metadata_index": 6,
+   "metadata_effect_energy": 0.2,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 2,
+   "support_budget": 100,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 358913912,
+   "query_seed": 2062348580,
+   "class_selection_seed": 643252435,
+   "cell_type_index": 4
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 159999,
+   "dataset_index": 4999,
+   "episode_index": 31,
+   "root": 31014999,
+   "lane": "signed_covariance",
+   "early_prior": true,
+   "dominant_metadata_index": 18,
+   "metadata_effect_energy": 0.08,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 18,
+   "target_num_classes": 2,
+   "support_budget": 2,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 544259419,
+   "query_seed": 1468088494,
+   "class_selection_seed": 2093312779,
+   "cell_type_index": 0
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 160003,
+   "dataset_index": 5003,
+   "episode_index": 0,
+   "root": 31015003,
+   "lane": "signed_covariance",
+   "early_prior": true,
+   "dominant_metadata_index": 13,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 15,
+   "target_num_classes": 2,
+   "support_budget": 100,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "count",
+   "support_seed": 90740173,
+   "query_seed": 1330655812,
+   "class_selection_seed": 1976279052,
+   "cell_type_index": 3
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 161290,
+   "dataset_index": 5042,
+   "episode_index": 2,
+   "root": 31015042,
+   "lane": "rare_marker_multimodal",
+   "early_prior": false,
+   "dominant_metadata_index": 3,
+   "metadata_effect_energy": 0.12,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 2,
+   "support_budget": 16,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 1721930291,
+   "query_seed": 1368525875,
+   "class_selection_seed": 1221527172,
+   "cell_type_index": 1
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 200000,
+   "dataset_index": 6248,
+   "episode_index": 16,
+   "root": 31016248,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 16,
+   "metadata_effect_energy": 0.08,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 16,
+   "target_num_classes": 2,
+   "support_budget": 100,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 1267695283,
+   "query_seed": 1437393860,
+   "class_selection_seed": 1115702576,
+   "cell_type_index": 6
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 255999,
+   "dataset_index": 7999,
+   "episode_index": 31,
+   "root": 31017999,
+   "lane": "signed_covariance",
+   "early_prior": true,
+   "dominant_metadata_index": 19,
+   "metadata_effect_energy": 0.04,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 19,
+   "target_num_classes": 2,
+   "support_budget": 1,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 751049707,
+   "query_seed": 1111022050,
+   "class_selection_seed": 906972837,
+   "cell_type_index": 1
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 256001,
+   "dataset_index": 8001,
+   "episode_index": 0,
+   "root": 31018001,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 1,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 2,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "processed",
+   "support_seed": 859668694,
+   "query_seed": 1315503882,
+   "class_selection_seed": 1461579194,
+   "cell_type_index": 3
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 300002,
+   "dataset_index": 9374,
+   "episode_index": 24,
+   "root": 31019374,
+   "lane": "rare_marker_multimodal",
+   "early_prior": true,
+   "dominant_metadata_index": 2,
+   "metadata_effect_energy": 0.04,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 13,
+   "target_num_classes": 2,
+   "support_budget": 4,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 1809519119,
+   "query_seed": 270834797,
+   "class_selection_seed": 1877358032,
+   "cell_type_index": 3
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 319999,
+   "dataset_index": 9999,
+   "episode_index": 31,
+   "root": 31019999,
+   "lane": "signed_covariance",
+   "early_prior": false,
+   "dominant_metadata_index": 5,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 10,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 915313970,
+   "query_seed": 1125132363,
+   "class_selection_seed": 1170341785,
+   "cell_type_index": 0
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 320000,
+   "dataset_index": 10000,
+   "episode_index": 0,
+   "root": 31020000,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 2,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 2,
+   "target_num_classes": 2,
+   "support_budget": 16,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 1622719071,
+   "query_seed": 1053208696,
+   "class_selection_seed": 1611946225,
+   "cell_type_index": 4
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 330007,
+   "dataset_index": 10315,
+   "episode_index": 5,
+   "root": 31020315,
+   "lane": "signed_covariance",
+   "early_prior": false,
+   "dominant_metadata_index": 10,
+   "metadata_effect_energy": 0.2,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 5,
+   "target_num_classes": 2,
+   "support_budget": 10,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "processed",
+   "support_seed": 1485999366,
+   "query_seed": 632102220,
+   "class_selection_seed": 2083903509,
+   "cell_type_index": 5
+  },
+  {
+   "run": "G1v2p",
+   "tasks_config": {
+    "early_biology_retention": [
+     5000,
+     12000
+    ]
+   },
+   "task_index": 383999,
+   "dataset_index": 11999,
+   "episode_index": 31,
+   "root": 31021999,
+   "lane": "signed_covariance",
+   "early_prior": false,
+   "dominant_metadata_index": 6,
+   "metadata_effect_energy": 0.2,
+   "target_family": "metadata_categorical",
+   "requested_metadata_index": 17,
+   "target_num_classes": 4,
+   "support_budget": 1,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 1629722593,
+   "query_seed": 615295189,
+   "class_selection_seed": 1506236090,
+   "cell_type_index": 0
+  },
+  {
+   "run": "GL1",
+   "tasks_config": {
+    "spec_family": "learnable_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384000,
+   "dataset_index": 12000,
+   "episode_index": 0,
+   "root": 31022000,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 7,
+   "metadata_effect_energy": 0.04,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 4,
+   "support_budget": 4,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "processed",
+   "support_seed": 846979084,
+   "query_seed": 599549606,
+   "class_selection_seed": 1192274894,
+   "cell_type_index": 7
+  },
+  {
+   "run": "GL1",
+   "tasks_config": {
+    "spec_family": "learnable_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384001,
+   "dataset_index": 12001,
+   "episode_index": 0,
+   "root": 31022001,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 2,
+   "metadata_effect_energy": 0.2,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 4,
+   "support_budget": 100,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "processed",
+   "support_seed": 1048618671,
+   "query_seed": 1478943358,
+   "class_selection_seed": 429911860,
+   "cell_type_index": 1
+  },
+  {
+   "run": "GL1",
+   "tasks_config": {
+    "spec_family": "learnable_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384003,
+   "dataset_index": 12004,
+   "episode_index": 0,
+   "root": 31022004,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 7,
+   "metadata_effect_energy": 0.04,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 6,
+   "support_budget": 1,
+   "target_num_genes": 4096,
+   "requested_panel_genes": 4096,
+   "observation_mode": "count",
+   "support_seed": 727098645,
+   "query_seed": 555791102,
+   "class_selection_seed": 1522680318,
+   "cell_type_index": 5
+  },
+  {
+   "run": "GL1",
+   "tasks_config": {
+    "spec_family": "learnable_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384130,
+   "dataset_index": 12008,
+   "episode_index": 0,
+   "root": 31022008,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 5,
+   "metadata_effect_energy": 0.04,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 4,
+   "support_budget": 1,
+   "target_num_genes": 4096,
+   "requested_panel_genes": 4096,
+   "observation_mode": "count",
+   "support_seed": 733034743,
+   "query_seed": 1946610515,
+   "class_selection_seed": 2069563294,
+   "cell_type_index": 4
+  },
+  {
+   "run": "GL1",
+   "tasks_config": {
+    "spec_family": "learnable_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 391111,
+   "dataset_index": 12297,
+   "episode_index": 17,
+   "root": 31022297,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 10,
+   "metadata_effect_energy": 0.12,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 2,
+   "support_budget": 8,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "count",
+   "support_seed": 297980175,
+   "query_seed": 1573975323,
+   "class_selection_seed": 284706052,
+   "cell_type_index": 5
+  },
+  {
+   "run": "GL1",
+   "tasks_config": {
+    "spec_family": "learnable_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 399999,
+   "dataset_index": 12665,
+   "episode_index": 31,
+   "root": 31022665,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 11,
+   "metadata_effect_energy": 0.08,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 4,
+   "support_budget": 1,
+   "target_num_genes": 4096,
+   "requested_panel_genes": 4096,
+   "observation_mode": "count",
+   "support_seed": 821168587,
+   "query_seed": 1720650234,
+   "class_selection_seed": 2137988872,
+   "cell_type_index": 5
+  },
+  {
+   "run": "RUN2",
+   "tasks_config": {
+    "spec_family": "study_scale_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384000,
+   "dataset_index": 12000,
+   "episode_index": 0,
+   "root": 31022000,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 7,
+   "metadata_effect_energy": 0.04,
+   "target_family": "metadata_categorical",
+   "requested_metadata_index": 5,
+   "target_num_classes": 4,
+   "support_budget": 8,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "processed",
+   "support_seed": 846979084,
+   "query_seed": 599549606,
+   "class_selection_seed": 1192274894,
+   "cell_type_index": 6
+  },
+  {
+   "run": "RUN2",
+   "tasks_config": {
+    "spec_family": "study_scale_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 392023,
+   "dataset_index": 12251,
+   "episode_index": 21,
+   "root": 31022251,
+   "lane": "signed_covariance",
+   "early_prior": false,
+   "dominant_metadata_index": 3,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 4,
+   "target_num_classes": 2,
+   "support_budget": 1,
+   "target_num_genes": 8192,
+   "requested_panel_genes": 8192,
+   "observation_mode": "count",
+   "support_seed": 719134529,
+   "query_seed": 1440665142,
+   "class_selection_seed": 554691670,
+   "cell_type_index": 1
+  },
+  {
+   "run": "RUN3",
+   "tasks_config": {
+    "spec_family": "wide_genes_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384002,
+   "dataset_index": 12002,
+   "episode_index": 0,
+   "root": 31022002,
+   "lane": "rare_marker_multimodal",
+   "early_prior": false,
+   "dominant_metadata_index": 1,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 16,
+   "target_num_classes": 2,
+   "support_budget": 100,
+   "target_num_genes": 32768,
+   "requested_panel_genes": 32768,
+   "observation_mode": "count",
+   "support_seed": 62802096,
+   "query_seed": 1124090042,
+   "class_selection_seed": 1263083897,
+   "cell_type_index": 6
+  },
+  {
+   "run": "RUN3",
+   "tasks_config": {
+    "spec_family": "wide_genes_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384017,
+   "dataset_index": 12001,
+   "episode_index": 4,
+   "root": 31022001,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 2,
+   "metadata_effect_energy": 0.2,
+   "target_family": "metadata_categorical",
+   "requested_metadata_index": 2,
+   "target_num_classes": 4,
+   "support_budget": 100,
+   "target_num_genes": 16384,
+   "requested_panel_genes": 16384,
+   "observation_mode": "processed",
+   "support_seed": 441955226,
+   "query_seed": 1029324285,
+   "class_selection_seed": 216079610,
+   "cell_type_index": 6
+  },
+  {
+   "run": "RUN3",
+   "tasks_config": {
+    "spec_family": "wide_genes_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384020,
+   "dataset_index": 12000,
+   "episode_index": 5,
+   "root": 31022000,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 7,
+   "metadata_effect_energy": 0.04,
+   "target_family": "cell_type",
+   "requested_metadata_index": -1,
+   "target_num_classes": 4,
+   "support_budget": 1,
+   "target_num_genes": 32768,
+   "requested_panel_genes": 32768,
+   "observation_mode": "count",
+   "support_seed": 386143199,
+   "query_seed": 690283563,
+   "class_selection_seed": 839333904,
+   "cell_type_index": 7
+  },
+  {
+   "run": "RUN3",
+   "tasks_config": {
+    "spec_family": "wide_genes_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 399998,
+   "dataset_index": 12498,
+   "episode_index": 31,
+   "root": 31022498,
+   "lane": "rare_marker_multimodal",
+   "early_prior": false,
+   "dominant_metadata_index": 19,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 19,
+   "target_num_classes": 2,
+   "support_budget": 16,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 60954720,
+   "query_seed": 106817785,
+   "class_selection_seed": 1739675699,
+   "cell_type_index": 4
+  },
+  {
+   "run": "RUN4",
+   "tasks_config": {
+    "spec_family": "all_ablation_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 384029,
+   "dataset_index": 12001,
+   "episode_index": 7,
+   "root": 31022001,
+   "lane": "mean_program",
+   "early_prior": false,
+   "dominant_metadata_index": 2,
+   "metadata_effect_energy": 0.2,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 7,
+   "target_num_classes": 2,
+   "support_budget": 1,
+   "target_num_genes": 32768,
+   "requested_panel_genes": 32768,
+   "observation_mode": "count",
+   "support_seed": 426964957,
+   "query_seed": 333601851,
+   "class_selection_seed": 679574000,
+   "cell_type_index": 5
+  },
+  {
+   "run": "RUN4",
+   "tasks_config": {
+    "spec_family": "all_ablation_v1",
+    "family_window": [
+     384000,
+     400000
+    ]
+   },
+   "task_index": 395555,
+   "dataset_index": 12363,
+   "episode_index": 8,
+   "root": 31022363,
+   "lane": "signed_covariance",
+   "early_prior": false,
+   "dominant_metadata_index": 4,
+   "metadata_effect_energy": 0.12,
+   "target_family": "metadata_binary",
+   "requested_metadata_index": 17,
+   "target_num_classes": 2,
+   "support_budget": 1,
+   "target_num_genes": 2048,
+   "requested_panel_genes": 2048,
+   "observation_mode": "count",
+   "support_seed": 1994525673,
+   "query_seed": 689751855,
+   "class_selection_seed": 512189574,
+   "cell_type_index": 0
+  }
+ ]
+}
