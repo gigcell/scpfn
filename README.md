@@ -1,6 +1,7 @@
 # scpfn: CellPrior and CellPFN
 
-Code, configurations and weights for *CellPrior teaches few-shot single-cell inference from simulated experiments alone*.
+Code, configurations and weights for *scPrior: a domain-specific prior improves single-cell analysis from few labels
+across studies and species*.
 
 **CellPrior** is a procedural simulator of single-cell RNA-sequencing experiments. For every simulated dataset it draws
 an experiment design (studies and batches, donors with covariates, a hierarchy of cell types and the gene programs that
@@ -270,13 +271,13 @@ optionally, `classes` and `label_map`. The paper's complete per-task and per-dra
 
 ## Citation
 
-Philipp Flotho, Matthias Flotho, Pirya Rani, Andreas Keller. CellPrior teaches few-shot single-cell inference from
-simulated experiments alone (2026).
+Philipp Flotho, Moritz Piening, Pirya Rani, Matthias Flotho, Andreas Keller. scPrior: a domain-specific prior improves
+single-cell analysis from few labels across studies and species (2026).
 
 ```bibtex
-@article{flotho2026cellprior,
-  title  = {CellPrior teaches few-shot single-cell inference from simulated experiments alone},
-  author = {Flotho, Philipp and Flotho, Matthias and Rani, Pirya and Keller, Andreas},
+@article{flotho2026scprior,
+  title  = {{scPrior}: a domain-specific prior improves single-cell analysis from few labels across studies and species},
+  author = {Flotho, Philipp and Piening, Moritz and Rani, Pirya and Flotho, Matthias and Keller, Andreas},
   year   = {2026}
 }
 ```
