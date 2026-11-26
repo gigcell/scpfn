@@ -90,6 +90,22 @@ pip install -e pyscprior -e "scpfn[anndata,train]"
 Typical install time: 5–10 minutes, mostly downloading PyTorch. pyvinecopulib has no wheel for Linux aarch64; there it
 is compiled during the install (Eigen 3.4, Boost headers and the compilers come from conda-forge via `environment.yml`).
 
+## Model weights
+
+Download one model into `weights/`. CellPFN is the default.
+
+| Model | File | Size | Input | Environment | Licence |
+|---|---|---:|---|---|---|
+| **CellPFN** | [`cellpfn.safetensors`](https://drive.google.com/file/d/1-T325zr5KZrgpGRLWrfJpi5_BJFpzXIV/view?usp=sharing) | 49 MB | all genes | `environment.yml` | BSD-3-Clause |
+| TabICLv2 + cellular prior | [`tabiclv2_cellular_prior.ckpt`](https://drive.google.com/file/d/12o8qMtb5-7a7f1aOjutXhqn4BTqpWhI8/view?usp=sharing) | 110 MB | 2,000 highly variable genes | `environment-tabicl.yml` | BSD-3-Clause |
+| Kumo-L + cellular prior | [`kumo_l_cellular_prior.pt`](https://drive.google.com/open?id=10wDDKhL1zE84MMIp_25HTzpaDaqgcuA8&usp=drive_fs) | 855 MB | 2,000 highly variable genes | `environment-kumo.yml` | OpenMDW-1.1 |
+
+Every checkpoint of the paper, with the licence texts, is in the
+[shared folder](https://drive.google.com/drive/folders/1M9AsuWcLO44-3SyZVAFYf_KJtj7s6QoM?usp=sharing). The three
+models above are in its top level. The other 41 are in `paper_checkpoints/`: training stages, ablations,
+technical-noise arms, Kumo-S arms and training states, each listed with its role in
+[`docs/weights.md`](docs/weights.md).
+
 ## Demo
 
 After downloading the CellPFN weights to `weights/cellpfn.safetensors` (see [Model weights](#model-weights)):
@@ -220,8 +236,8 @@ on two architectures (x86-64 with an H100, aarch64 with a GB10): they are identi
 the check lies exactly at its threshold, and last-bit differences of the linear algebra library can flip the decision
 between machines. The tables of the TabICLv2 and Kumo runs involve an SVD and TabICL's own prior, whose floating-point
 results differ slightly between CPU architectures. GPU training itself is not bitwise deterministic unless you set
-`deterministic: true` in a config (slower). The trained weights of the paper are released (below), so none of this
-affects the evaluated models.
+`deterministic: true` in a config (slower). The trained weights of the paper are released
+([Model weights](#model-weights)), so none of this affects the evaluated models.
 
 ## Evaluation
 
@@ -251,46 +267,6 @@ CellPFN                          B=100  draws=10  balanced accuracy 99.2 (sd 0.4
 The paper reports 60.8, 96.2 and 98.9% for this task over its own support draws. Per-draw results go to
 `runs/example_ovary.csv`. To evaluate on your own data, copy the config and set `reference`, `query`, `label_key` and,
 optionally, `classes` and `label_map`. The paper's complete per-task and per-draw results are in its Source Data.
-
-## Model weights
-
-Every checkpoint evaluated in the paper. Place downloaded files in `weights/`. Updates count optimizer steps of four
-tasks (CellPFN) or of 16 cellular tasks plus four replay tasks (continued training of TabICLv2 and Kumo).
-
-**CellPFN** (BSD-3-Clause)
-
-| File | Paper id | Training | Gene–gene operator | Parameters | Role in the paper | Download |
-|---|---|---|---|---:|---|---|
-| `cellpfn.safetensors` | G1v2p | baseline prior to 80k updates, cellular prior to 96k | full | 12,329,889 | **CellPFN, the reference model** | |
-| `cellpfn_no_operator.safetensors` | C1v2p | as the reference, without the operator | none | 11,925,345 | prior effect (cellular arm) | |
-| `cellpfn_baseline_prior.safetensors` | C0 | baseline prior to 96k updates, without the operator | none | 11,925,345 | prior effect (baseline arm) | |
-| `cellpfn_parent_80k.safetensors` | R10K | baseline prior to 80k updates | none | 11,925,345 | common parent of the 96k models | |
-| `cellpfn_diagonal_operator.safetensors` | D1v2p | as the reference, diagonal operator | diagonal | 12,329,889 | operator ablation | |
-| `cellpfn_88k.safetensors` | G1v2p_088000 | the reference at 88k updates | full | 12,329,889 | training trajectory | |
-| `cellpfn_80k_operator_fork.safetensors` | G1v2p_080000 | the parent with the zero-initialized operator (update 80k) | full | 12,329,889 | operator check | |
-| `cellpfn_100k.safetensors` | GS1_100000 | the reference + 4k updates on the same task stream | full | 12,329,889 | control of the 100k comparisons | |
-| `cellpfn_100k_celltype_donor.safetensors` | GL1_100000 | the reference + 4k updates of cell-type and donor-identity tasks | full | 12,329,889 | task mixture | |
-| `cellpfn_ablation_study_observation.safetensors` | ablation run 1 | the reference + 4k updates, study-wise gene absence and detection | full | 12,329,889 | prior ablation | |
-| `cellpfn_ablation_large_studies.safetensors` | ablation run 2 | the reference + 4k updates, 16–256 donors in 4–32 studies | full | 12,329,889 | prior ablation | |
-| `cellpfn_ablation_wide_panels.safetensors` | ablation run 3 | the reference + 4k updates, 24,576 added genes | full | 12,329,889 | prior ablation | |
-| `cellpfn_ablation_combined.safetensors` | ablation run 4 | the reference + 4k updates, the three ablations together | full | 12,329,889 | prior ablation | |
-| `cellpfn_technical_noise.safetensors` | C1v2pT | C1v2p + 4k updates with the calibrated technical-noise stack | none | 11,925,345 | technical-noise ablation | |
-| `cellpfn_technical_noise_control.safetensors` | C1v2pS | C1v2p + 4k updates without it | none | 11,925,345 | its control | |
-
-Training states with optimizer moments, to rerun a single stage (optional): `state_R10K_080000.pt`,
-`state_G1v2p_096000.pt`, `state_C1v2p_096000.pt`.
-
-**Released tabular foundation models after continued training on the cellular prior**
-
-| File | Paper id | Base model | Training | Licence | Download |
-|---|---|---|---|---|---|
-| `tabiclv2_cellular_prior.ckpt` | c2b40k | TabICLv2 (`tabicl-classifier-v2-20260212`) | 2,500 updates | BSD-3-Clause | |
-| `kumo_l_cellular_prior.pt` | k2b_l40k | Kumo-Tabular large v1.0 | 2,500 updates | OpenMDW-1.1 | |
-| `kumo_s_<arm>_u625.pt`, `kumo_s_<arm>_u2500.pt` | Kumo-S family | Kumo-Tabular small v1.0 | 625 or 2,500 updates | OpenMDW-1.1 | |
-
-Kumo-S arms (625 and 2,500 updates each): `s42`, `s43`, `s44` (all cellular tasks, three task draws); `l` (cell-type and
-donor-identity tasks only); `d` (difficulty-matched tasks); `g` (generic synthetic tables only); `a43`, `a44` (ambient
-RNA in the prior); `db43`, `db44` (doublets); `nl43`, `nl44` (5′ bias and FFPE decay).
 
 ## Citation
 
