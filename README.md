@@ -31,34 +31,34 @@ selected on the labelled cells.
 
 | Model | S1 · 1 | S1 · 10 | S1 · 100 | S3 · 1 | S3 · 10 | S3 · 100 | S3 unseen · 1 | S3 unseen · 10 | S4 donor | S4 pert. | Explain (s/cell) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CellPFN | 60.6 | 80.3 | 82.2 | **59.3** | 80.2 | **91.0** | 47.6 | 76.5 | 66.2 | 40.4 | **0.060** |
-| TabPFN-3.5† | 37.3 | 80.1 | 82.7 | 29.2 | 79.7 | 87.3 | 20.9 | 77.4 | – | – | 2.4 |
+| CellPFN | 60.3 | 80.3 | 82.2 | **59.3** | 80.2 | **91.0** | 47.6 | 76.5 | 66.3 | 40.4 | **0.060** |
+| TabPFN-3.5† | 37.4 | 80.1 | 82.7 | 29.2 | 79.7 | 87.3 | 20.9 | 77.4 | – | – | 2.4 |
 | TabICLv2 | 47.8 | 78.8 | 82.4 | 42.0 | 79.2 | 87.5 | 30.6 | 77.8 | 65.8 | 34.1 | – |
 | TabICLv2 + cellular prior | 57.7 | **81.3** | **83.6** | 54.7 | 80.3 | 88.7 | 39.3 | 77.8 | 67.0 | 41.9 | – |
 | Kumo-L | 50.8 | 80.2 | 82.8 | 47.0 | 80.9 | 87.9 | 34.5 | 80.6 | 66.4 | 40.2 | – |
 | Kumo-L + cellular prior | 59.2 | **81.3** | 83.3 | 58.7 | **81.6** | 88.0 | **49.1** | **81.4** | 66.4 | **42.0** | 3.3 |
-| UCE | 73.4\* | **82.9**\* | 81.3\* | 57.0\* | 71.5\* | 78.9\* | 27.5 | 54.9 | 66.2\* | 25.2 | 139 |
-| TranscriptFormer (Metazoa) | 72.0\* | 78.8\* | 79.8\* | 57.7\* | 72.1\* | 83.8\* | 28.0 | 60.2 | 62.9\* | 30.5 | – |
-| TranscriptFormer (Sapiens) | 62.5\* | 77.1\* | 78.8\* | 36.0\* | 57.1\* | 67.8 | 22.5 | 52.5 | 62.8\* | 31.2 | 47.3 |
-| SCimilarity§ | _**76.8**_\* | _78.0_\* | 76.9\* | _70.3_ | _73.8_ | _78.5_ | – | – | 65.2\* | 26.6 | – |
-| scConcept (170M) | 63.5\* | 78.8\* | 78.9\* | _53.8_\* | _71.3_\* | _83.1_\* | – | – | 65.2\* | 27.1 | – |
-| scConcept (30M) | 64.4\* | 79.4\* | 78.6\* | _64.3_ | _79.6_ | _85.6_ | – | – | 64.4\* | 25.9 | – |
-| scGPT | 62.7\* | 78.2\* | 77.1\* | _64.2_ | _80.9_ | _85.5_ | – | – | 64.4 | 25.5 | 11.0 |
-| Geneformer V2 | 49.3\* | 78.9\* | 80.2\* | _53.3_\* | _82.4_\* | _88.8_ | – | – | 66.6\* | 37.1 | 152 |
-| Geneformer V1 | 35.5\* | 61.0\* | 69.6\* | _34.9_ | _59.4_ | _74.2_ | – | – | 63.9 | 25.0 | – |
-| scPRINT-2 | _**64.0**_ | _70.8_ | 73.4 | _34.0_ | _42.2_ | 47.2 | – | – | 63.8 | _16.1_ | – |
-| Logistic regression | _39.7_ | 77.8 | 81.3 | _35.6_ | 78.7 | 87.3 | 25.1 | 74.0 | 67.2 | 34.2 | – |
-| kNN | 39.4 | 57.0 | 77.4 | 33.7 | 56.7 | 85.6 | 21.4 | 47.4 | **68.9** | 18.7 | – |
-| CellTypist | 42.1 | 74.8 | 80.3 | 41.1 | 77.1 | 87.6 | 30.5 | 77.4 | – | – | – |
-| SingleR | 55.1 | 78.3 | 79.3 | 52.4 | 77.3 | 87.4 | 34.9 | 66.7 | – | – | – |
-| Seurat label transfer | – | 76.3 | 81.1 | – | 69.0 | 86.8 | – | 58.5 | – | – | – |
-| scANVI | – | 75.2 | 80.4 | – | 75.3 | 86.1 | – | 74.0 | – | – | – |
+| UCE | 73.4\* | **83.3**\* | 81.3\* | 57.0\* | 71.5\* | 78.9\* | 27.5 | 54.9 | 66.1\* | 25.0 | 139 |
+| TranscriptFormer (Metazoa) | 72.0\* | 78.8\* | 79.8\* | 57.7\* | 72.1\* | 83.8\* | 28.0 | 60.2 | 63.1\* | 30.4 | – |
+| TranscriptFormer (Sapiens) | 62.1\* | 77.1\* | 78.8\* | 36.0\* | 57.1\* | 67.8 | 22.5 | 52.5 | 62.7\* | 31.1 | 47.3 |
+| SCimilarity§ | _**76.8**_\* | _78.2_\* | 76.9\* | _70.3_ | _73.8_ | _78.5_ | – | – | 64.8\* | 26.5 | – |
+| scConcept (170M) | 63.6\* | 79.0\* | 78.9\* | _53.8_\* | _71.3_\* | _83.1_\* | – | – | 65.4\* | 26.9 | – |
+| scConcept (30M) | 64.4\* | 79.7\* | 78.6\* | _64.3_ | _79.6_ | _85.6_ | – | – | 63.8\* | 25.7 | – |
+| scGPT | 62.6\* | 78.4\* | 77.1\* | _64.2_ | _80.9_ | _85.5_ | – | – | 65.3 | 25.5 | 11.0 |
+| Geneformer V2 | 49.3\* | 78.9\* | 80.2\* | _53.3_\* | _82.4_\* | _88.8_ | – | – | 67.7\* | 37.0 | 152 |
+| Geneformer V1 | 35.3\* | 61.4\* | 69.6\* | _34.9_ | _59.4_ | _74.2_ | – | – | 63.1 | 24.7 | – |
+| scPRINT-2 | _**64.3**_ | _70.8_ | 73.4 | _34.0_ | _42.2_ | 47.2 | – | – | 63.5 | _16.3_ | – |
+| Logistic regression | 40.2 | 77.9 | 81.3 | _35.6_ | 78.6 | 87.3 | 25.1 | 74.0 | 66.9 | 33.9 | – |
+| kNN | 39.6 | 57.2 | 77.4 | 33.7 | 56.7 | 85.6 | 21.4 | 47.4 | **68.7** | 17.9 | – |
+| CellTypist | 42.2 | 74.8 | 80.3 | 41.1 | 77.1 | 87.6 | 30.5 | 77.4 | – | – | – |
+| SingleR | 55.4 | 78.3 | 79.3 | 52.6 | 77.5 | 87.4 | 34.9 | 66.7 | – | – | – |
+| Seurat label transfer | – | 76.1 | 81.1 | – | 69.0 | 86.8 | – | 58.5 | – | – | – |
+| scANVI | – | 75.1 | 80.4 | – | 75.3 | 86.1 | – | 74.0 | – | – | – |
 
 \* the model saw query cells of at least one averaged task in pretraining. _Italics_: mean over the subset of tasks
 the model could be applied to (not comparable with full-suite means). **Bold**: best overall and best without
 pretraining exposure. – not applicable or not run. † non-commercial licence. § trained with cell-type labels.
 
-- With one labelled cell per class, CellPFN exceeded the large tabular foundation models on S1 by 9.8–23.3 points
+- With one labelled cell per class, CellPFN exceeded the large tabular foundation models on S1 by 9.5–22.9 points
   and matched them with 10–100 cells.
 - Continued training on 40,000 tasks of the same prior raised the one-cell accuracy of Kumo-L by 8.4 and of TabICLv2
   by 9.7 points.
@@ -265,7 +265,7 @@ CellPFN                          B=10   draws=10  balanced accuracy 95.9 (sd 3.5
 CellPFN                          B=100  draws=10  balanced accuracy 99.2 (sd 0.4)
 ```
 
-The paper reports 60.8, 96.2 and 98.9% for this task over its own support draws. Per-draw results go to
+The paper reports 61.9, 95.5 and 98.9% for this task over its own support draws. Per-draw results go to
 `runs/example_ovary.csv`. To evaluate on your own data, copy the config and set `reference`, `query`, `label_key` and,
 optionally, `classes` and `label_map`. The paper's complete per-task and per-draw results are in its Source Data.
 
